@@ -1925,3 +1925,55 @@ a.halo-tile:hover .halo-arrow { transform: translate(0.8cqw, -0.8cqw); }
 @media (prefers-reduced-motion: reduce) {
   .hobby-img, .hobby-eyebrow, .hobby-name, .hobby-sub { transition: none; }
 }
+
+/* ---- Instagram project card: three reel covers fanned out on a cardboard-brown strip ---- */
+.reel-wrap {
+  padding: 26px 24px 18px;
+  background: #2f2118;
+  transition: background-color 0.2s ease;
+}
+
+a.card-link:hover .reel-wrap { background-color: #38281d; }
+
+.reel-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4%;
+  aspect-ratio: 16 / 10;
+}
+
+.reel {
+  display: block;
+  height: 92%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #5a4130;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel--l { transform: rotate(-5deg) translateY(2%); }
+.reel--c { height: 100%; position: relative; z-index: 1; }
+.reel--r { transform: rotate(5deg) translateY(2%); }
+
+a.card-link:hover .reel--l,
+a.card-link:focus-visible .reel--l { transform: rotate(-8deg) translate(-6%, 0); }
+
+a.card-link:hover .reel--c,
+a.card-link:focus-visible .reel--c { transform: translateY(-3%) scale(1.04); }
+
+a.card-link:hover .reel--r,
+a.card-link:focus-visible .reel--r { transform: rotate(8deg) translate(6%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reel { transition: none; }
+}
