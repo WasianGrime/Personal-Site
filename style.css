@@ -1926,10 +1926,9 @@ a.halo-tile:hover .halo-arrow { transform: translate(0.8cqw, -0.8cqw); }
   .hobby-img, .hobby-eyebrow, .hobby-name, .hobby-sub { transition: none; }
 }
 
-/* ---- Instagram project card: a cardboard zombie peeks out until you hover (or, on touch screens, scroll to it), then the reel covers pop up ---- */
+/* ---- Instagram project card: three reel covers, each on a phone, fanned out on a cardboard-brown strip ---- */
 .reel-wrap {
   position: relative;
-  overflow: hidden;
   padding: 26px 24px 18px;
   background: #2f2118;
   transition: background-color 0.2s ease;
@@ -1937,109 +1936,108 @@ a.halo-tile:hover .halo-arrow { transform: translate(0.8cqw, -0.8cqw); }
 
 a.card-link:hover .reel-wrap { background-color: #38281d; }
 
+.reel-brand {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.reel-brand img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #e9b84a;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
 .reel-row {
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2.4%;
+  gap: 2.6%;
   aspect-ratio: 16 / 10;
+  padding-top: 4%;
 }
 
+/* a phone: dark bezel, island at the top, home bar at the bottom */
 .reel {
+  position: relative;
   display: block;
   height: 92%;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #5a4130;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-  transform: translateY(135%) rotate(var(--tilt, 0deg));
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  aspect-ratio: 9 / 18.2;
+  padding: 3.4% 3% 4.6%;
+  border-radius: 14px;
+  background: #0e0e10;
+  box-shadow: 0 0 0 1px #3a3a40 inset, 0 8px 18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reel img {
+.reel-screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #5a4130;
+}
+
+.reel-screen img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.reel--l { --tilt: -5deg; }
-.reel--c { --tilt: 0deg; height: 100%; position: relative; z-index: 1; transition-delay: 0.08s; }
-.reel--r { --tilt: 5deg; transition-delay: 0.16s; }
-
-/* the zombie, peeking up from the bottom edge */
-.reel-zombie {
+.reel::before {
+  content: "";
   position: absolute;
-  z-index: 2;
+  z-index: 1;
+  top: 5.2%;
   left: 50%;
-  bottom: 0;
-  display: block;
-  width: 40%;
-  transform: translate(-50%, 42%);
-  transition: transform 0.55s cubic-bezier(0.5, 0, 0.75, 0);
-  pointer-events: none;
+  width: 26%;
+  height: 1.5%;
+  border-radius: 99px;
+  background: #050506;
+  transform: translateX(-50%);
 }
 
-.reel-zombie img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
-}
-
-.reel-hint {
+.reel::after {
+  content: "";
   position: absolute;
-  z-index: 3;
-  right: 18px;
-  top: 14px;
-  display: none;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-  transition: opacity 0.2s ease;
+  z-index: 1;
+  bottom: 1.6%;
+  left: 50%;
+  width: 34%;
+  height: 0.6%;
+  min-height: 2px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.75);
+  transform: translateX(-50%);
 }
 
-@media (hover: hover) {
-  .reel-hint { display: block; }
-}
+.reel--l { transform: rotate(-5deg) translateY(2%); }
+.reel--c { height: 100%; position: relative; z-index: 1; }
+.reel--r { transform: rotate(5deg) translateY(2%); }
 
-/* revealed: covers up, zombie ducks down */
-a.card-link:hover .reel,
-a.card-link:focus-visible .reel,
-.card.is-on .reel { transform: translateY(2%) rotate(var(--tilt, 0deg)); }
+a.card-link:hover .reel--l,
+a.card-link:focus-visible .reel--l { transform: rotate(-8deg) translate(-6%, 0); }
 
 a.card-link:hover .reel--c,
-a.card-link:focus-visible .reel--c,
-.card.is-on .reel--c { transform: translateY(-1%); }
+a.card-link:focus-visible .reel--c { transform: translateY(-3%) scale(1.04); }
 
-a.card-link:hover .reel-zombie,
-a.card-link:focus-visible .reel-zombie,
-.card.is-on .reel-zombie { transform: translate(-50%, 130%); }
+a.card-link:hover .reel--r,
+a.card-link:focus-visible .reel--r { transform: rotate(8deg) translate(6%, 0); }
 
-a.card-link:hover .reel-hint,
-a.card-link:focus-visible .reel-hint,
-.card.is-on .reel-hint { opacity: 0; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .reel-zombie img { animation: zombiePeek 3.2s ease-in-out infinite; }
-  a.card-link:hover .reel-zombie img,
-  a.card-link:focus-visible .reel-zombie img,
-  .card.is-on .reel-zombie img { animation: none; }
-}
-
-@keyframes zombiePeek {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5%); }
-}
-
-/* reduced motion: skip the hiding, just show the covers */
 @media (prefers-reduced-motion: reduce) {
-  .reel { transform: translateY(2%) rotate(var(--tilt, 0deg)); transition: none; }
-  .reel--c { transform: translateY(-1%); }
-  .reel-zombie, .reel-hint { display: none; }
+  .reel { transition: none; }
 }
