@@ -1789,7 +1789,7 @@ a.halo-tile {
 .halo-tower {
   position: absolute;
   left: 0;
-  top: 8cqw;
+  top: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -2040,4 +2040,50 @@ a.card-link:focus-visible .reel--r { transform: rotate(8deg) translate(6%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
   .reel { transition: none; }
+}
+
+/* ---- HALO project cover: a cinematic close-up of the glowing ring ---- */
+.cover-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #0a141b;
+}
+
+.cover-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 84%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a.card-link:hover .cover-img,
+a.card-link:focus-visible .cover-img { transform: scale(1.06); }
+
+.cover-badge {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  bottom: 14px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(10, 18, 24, 0.6);
+  color: #f6edc9;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-img { transition: none; }
 }
