@@ -800,12 +800,12 @@ a.book-card-link:hover .arrow { color: var(--accent); }
 .about-cards .about-now { grid-column: 1 / -1; }
 
 @media (max-width: 900px) {
-  .about-layout { grid-template-columns: 1fr; }
+  .about-layout { grid-template-columns: minmax(0, 1fr); }
   .about-photo { position: static; max-width: 360px; }
 }
 
 @media (max-width: 640px) {
-  .about-cards { grid-template-columns: 1fr; }
+  .about-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 .about-head h1 {
