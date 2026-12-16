@@ -162,6 +162,8 @@ header.site {
   color: var(--ink-soft);
 }
 
+.tabs a.name svg { display: block; height: 22px; width: auto; }
+
 .tabs a:hover { color: var(--ink); }
 
 .tabs a[aria-current="page"] { color: var(--ink); }
