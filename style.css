@@ -5,7 +5,7 @@
   --paper-raised: #f5f3ed;
   --ink: #1c1c19;
   --ink-soft: #57564c;
-  --muted: #9a9890;
+  --muted: #6f6d63;
   --line: #e6e3d8;
   --accent: #1c1c19;
   --accent-ink: #faf9f6;
@@ -53,9 +53,8 @@ img { max-width: 100%; }
 
 .label {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
@@ -234,7 +233,6 @@ footer.site .shell {
 }
 
 .placeholder {
-  font-style: italic;
   color: var(--muted);
 }
 
@@ -451,8 +449,7 @@ a.card-link:hover .arrow { color: var(--accent); }
 .photo-fill-label {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   opacity: 0.85;
 }
 
@@ -709,8 +706,7 @@ a.book-card-link:hover .arrow { color: var(--accent); }
   display: inline-block;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   padding: 3px 9px;
   border-radius: 999px;
   margin-bottom: 8px;
@@ -956,9 +952,8 @@ a.deck-tile {
 .deck-eyebrow,
 .deck-open {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 1.45cqw;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 1.8cqw;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
@@ -1067,9 +1062,8 @@ a.deck-tile .deck-frame::after {
   display: flex;
   justify-content: space-between;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 2.5cqw;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 3cqw;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
@@ -1486,9 +1480,8 @@ a.yt-tile .yt-sub.is-subscribed:hover { filter: none; }
   display: flex;
   justify-content: space-between;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 2.5cqw;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 3cqw;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
@@ -1647,9 +1640,8 @@ a.yt-tile:focus-visible .yt-phone {
   position: absolute;
   z-index: 4;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 2.8cqw;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 3.3cqw;
+  letter-spacing: 0.02em;
   color: var(--muted);
   transition: opacity 0.2s ease;
 }
@@ -1776,9 +1768,8 @@ a.photo-tile:focus-visible img { transform: scale(1.05); }
   background: rgba(15, 15, 15, 0.65);
   color: #fff;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1834,9 +1825,8 @@ a.halo-tile::after {
   z-index: 2;
   top: 6cqw;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 2.6cqw;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 3.1cqw;
+  letter-spacing: 0.02em;
   color: #f0c8c2;
 }
 
@@ -1902,9 +1892,8 @@ a.halo-tile:hover .halo-arrow { transform: translate(0.8cqw, -0.8cqw); }
 .hobby-eyebrow {
   top: 6cqw;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 2.6cqw;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 3.1cqw;
+  letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -1974,9 +1963,8 @@ a.card-link:focus-visible .cover-img { transform: scale(1.06); }
   background: rgba(10, 18, 24, 0.6);
   color: #f6edc9;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {
