@@ -596,7 +596,12 @@ a.card-link:hover .laptop-screen {
   margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense;
   gap: 12px;
+}
+
+@media (min-width: 900px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
 }
 
 .gallery .photo-fill {
@@ -618,7 +623,7 @@ a.card-link:hover .laptop-screen {
 
 .gallery .photo-real--wide {
   grid-column: span 2;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 3 / 2;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -627,10 +632,6 @@ a.card-link:hover .laptop-screen {
   position: absolute;
   inset: 0;
   object-position: 50% 45%;
-}
-
-@media (max-width: 640px) {
-  .gallery .photo-real--wide { aspect-ratio: 3 / 2; }
 }
 
 .book-grid {
