@@ -1973,3 +1973,13 @@ a.card-link:focus-visible .cover-img { transform: scale(1.06); }
 @media (prefers-reduced-motion: reduce) {
   .cover-img { transition: none; }
 }
+
+/* Photography banner under the hand-placed hobby grid; must stay after the nth-child rules. */
+#view-hobbies .grid-2 > .hobby-tile--wide { grid-column: 1 / -1; }
+.hobby-tile--wide .hobby-img { object-position: 50% 40%; }
+.hobby-tile--wide .hobby-eyebrow { top: 20px; left: 24px; font-size: 12px; }
+.hobby-tile--wide .hobby-name { bottom: 40px; left: 24px; font-size: clamp(30px, 4cqw, 48px); }
+.hobby-tile--wide .hobby-sub { bottom: 18px; left: 24px; font-size: 11px; }
+@media (max-width: 640px) {
+  #view-hobbies .grid-2 > .hobby-tile--wide { aspect-ratio: 3 / 2; }
+}
